@@ -76,6 +76,17 @@ export default function Index({ letters, status }: LetterProps) {
         }
     }
 
+    function handleDestroy() {
+        if (!deleteData) return;
+
+        destroy(route('user.letter.destroy', deleteData.id), {
+            onSuccess: () => {
+                setDialogDelete(false);
+                setDeleteData(null);
+            },
+        });
+    }
+
     function getLetterStatus(status: string) {
         switch (status) {
             case 'pending':
@@ -90,16 +101,7 @@ export default function Index({ letters, status }: LetterProps) {
         }
     }
 
-    function handleDestroy() {
-        if (!deleteData) return;
-
-        destroy(route('user.letter.destroy', deleteData.id), {
-            onSuccess: () => {
-                setDialogDelete(false);
-                setDeleteData(null);
-            },
-        });
-    }
+    
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -272,6 +274,26 @@ export default function Index({ letters, status }: LetterProps) {
                                                     >
                                                         Hapus
                                                     </Button>
+                                                    {/* <Button
+                                                        variant={'destructive'}
+                                                        size={'sm'}
+                                                        onClick={() => {
+                                                            if (
+                                                                window.confirm(
+                                                                    'Apakah kamu yakin ingin menghapus data ini?',
+                                                                )
+                                                            ) {
+                                                                destroy(
+                                                                    route(
+                                                                        'user.letter.destroy',
+                                                                        item.id,
+                                                                    ),
+                                                                );
+                                                            }
+                                                        }}
+                                                    >
+                                                        Hapus
+                                                    </Button> */}
                                                 </div>
                                             </TableCell>
                                         </TableRow>
